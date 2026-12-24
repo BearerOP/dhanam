@@ -1,22 +1,34 @@
 // app/metadata.ts
 import type { Metadata } from 'next';
 
+const title = 'Dhanam';
+const description = 'Your Personal Web3 Wallet.';
+const imageAlt = 'Dhanam: your personal Web3 wallet';
+
 export const metadata: Metadata = {
-  title: 'Dhanam',
-  description: 'Your Personal Web3 Wallet.',
-  icons: [
-    {
-      rel: 'icon',
-      type: 'image/x-icon',
-      url: './app/favicon-light.ico',
-      media: '(prefers-color-scheme: light)',
-      
-    },
-    {
-      rel: 'icon',
-      type: 'image/png',
-      url: './app/favicon-dark.ico',
-      media: '(prefers-color-scheme: dark)',
-    },
-  ],
+  metadataBase: new URL('https://dhanam.bearerop.in'),
+  title,
+  description,
+  openGraph: {
+    type: 'website',
+    siteName: 'Dhanam',
+    url: '/',
+    title,
+    description,
+    images: [
+      {
+        url: '/og.jpg',
+        width: 1200,
+        height: 630,
+        type: 'image/jpeg',
+        alt: imageAlt,
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title,
+    description,
+    images: [{ url: '/og.jpg', alt: imageAlt }],
+  },
 };
